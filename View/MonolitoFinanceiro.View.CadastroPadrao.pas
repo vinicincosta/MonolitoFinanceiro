@@ -44,6 +44,7 @@ type
     procedure btnPesquisarClick(Sender: TObject);
     procedure btnSalvarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
+    procedure btnImprimirClick(Sender: TObject);
 
   private
     procedure HabilitarBotoes;
@@ -124,6 +125,13 @@ end;
 procedure TformCadastroPadrao.btnFecharClick(Sender: TObject);
 begin
   Close;
+end;
+
+procedure TformCadastroPadrao.btnImprimirClick(Sender: TObject);
+begin
+  // Método virtual.
+  // Cada formulário filho implementa sua própria pesquisa.
+
 end;
 
 procedure TformCadastroPadrao.btnIncluirClick(Sender: TObject);

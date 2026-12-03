@@ -7,7 +7,8 @@ uses
   System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, MonolitoFinanceiro.View.CadastroPadrao,
   Data.DB, System.ImageList, Vcl.ImgList, Vcl.Grids, Vcl.DBGrids, Vcl.StdCtrls,
-  Vcl.ExtCtrls, Vcl.WinXPanels, Vcl.Menus;
+  Vcl.ExtCtrls, Vcl.WinXPanels, Vcl.Menus,
+  MonolitoFinanceiro.View.Relatorios.Caixa;
 
 type
   TformCaixa = class(TformCadastroPadrao)
@@ -23,6 +24,7 @@ type
     procedure btnAlterarClick(Sender: TObject);
     procedure btnPesquisarClick(Sender: TObject);
     procedure btnSalvarClick(Sender: TObject);
+    procedure btnImprimirClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -38,7 +40,7 @@ implementation
 
 {$R *.dfm}
 
-uses MonolitoFinanceiro.Model.Caixa, MonolitoFinanceiro.Utilitarios;
+uses MonolitoFinanceiro.Model.Caixa, MonolitoFinanceiro.Utilitarios, RLReport;
 
 { TformCadastroPadrao1 }
 
@@ -59,6 +61,22 @@ begin
   else
   begin
     RadioGroup1.ItemIndex := 1;
+  end;
+end;
+
+procedure TformCaixa.btnImprimirClick(Sender: TObject);
+begin
+  var
+    frm: TformRelatorioCaixa;
+  begin
+    inherited;
+    frm := TformRelatorioCaixa.Create(nil);
+    try
+      frm.relatorioCaixa.Preview;
+    finally
+      frm.Free;
+    end;
+
   end;
 end;
 

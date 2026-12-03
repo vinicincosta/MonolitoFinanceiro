@@ -8,7 +8,6 @@ inherited formUsuarios: TformUsuarios
     ExplicitHeight = 534
     inherited cardCadastro: TCard
       StyleElements = [seFont, seClient, seBorder]
-      ExplicitLeft = 1
       object Label2: TLabel [0]
         Left = 40
         Top = 48
@@ -121,10 +120,6 @@ inherited formUsuarios: TformUsuarios
           inherited btnFechar: TButton
             ExplicitLeft = 717
           end
-          inherited btnExcluir: TButton
-            ExplicitLeft = 231
-            ExplicitTop = 1
-          end
         end
         inherited pnlGrid: TPanel
           StyleElements = [seFont, seClient, seBorder]
@@ -137,37 +132,52 @@ inherited formUsuarios: TformUsuarios
               item
                 Expanded = False
                 FieldName = 'nome_usuario'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = []
                 Title.Caption = 'Nome'
                 Title.Font.Charset = DEFAULT_CHARSET
                 Title.Font.Color = clWindowText
-                Title.Font.Height = -15
+                Title.Font.Height = -19
                 Title.Font.Name = 'Segoe UI'
-                Title.Font.Style = [fsBold]
-                Width = 393
+                Title.Font.Style = []
+                Width = 298
                 Visible = True
               end
               item
                 Expanded = False
                 FieldName = 'login'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = []
                 Title.Caption = 'Login'
                 Title.Font.Charset = DEFAULT_CHARSET
                 Title.Font.Color = clWindowText
-                Title.Font.Height = -15
+                Title.Font.Height = -19
                 Title.Font.Name = 'Segoe UI'
-                Title.Font.Style = [fsBold]
-                Width = 322
+                Title.Font.Style = []
+                Width = 385
                 Visible = True
               end
               item
                 Expanded = False
                 FieldName = 'status'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = []
                 Title.Caption = 'Status'
                 Title.Font.Charset = DEFAULT_CHARSET
                 Title.Font.Color = clWindowText
-                Title.Font.Height = -15
+                Title.Font.Height = -19
                 Title.Font.Name = 'Segoe UI'
-                Title.Font.Style = [fsBold]
-                Width = 107
+                Title.Font.Style = []
+                Width = 123
                 Visible = True
               end>
           end

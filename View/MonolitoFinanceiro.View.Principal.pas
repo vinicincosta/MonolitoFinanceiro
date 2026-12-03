@@ -1,4 +1,3 @@
-
 unit MonolitoFinanceiro.View.Principal;
 
 interface
@@ -98,17 +97,22 @@ begin
   end;
 
   // Exibe o nome do usuário logado na barra de status
-  StatusBar1.Panels.Items[1].Text :='Usuário: ' + DMusuarios.GetUsuarioLogado.NomeUsuarioLogado;
+  StatusBar1.Panels.Items[1].Text := 'Usuário: ' +
+    DMusuarios.GetUsuarioLogado.NomeUsuarioLogado;
 end;
 
 procedure TFrmPrincipal.menuResumoCaixaClick(Sender: TObject);
 begin
-    formCaixaSaldo.ShowModal;
+  formCaixaSaldo.ShowModal;
 end;
 
 procedure TFrmPrincipal.menuSairClick(Sender: TObject);
 begin
-  Application.Terminate;
+  if Application.MessageBox('Deseja realmente sair do sistema?', 'Confirmação',
+    MB_YESNO + MB_ICONQUESTION) = IDYES then
+  begin
+    Application.Terminate;
+  end;
 end;
 
 procedure TFrmPrincipal.menuUsuariosClick(Sender: TObject);
@@ -124,4 +128,3 @@ begin
 end;
 
 end.
-

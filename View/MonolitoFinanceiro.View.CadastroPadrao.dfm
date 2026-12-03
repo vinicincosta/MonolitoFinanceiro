@@ -32,7 +32,6 @@ object formCadastroPadrao: TformCadastroPadrao
       Caption = 'cardCadastro'
       CardIndex = 0
       TabOrder = 0
-      ExplicitLeft = 2
       object Panel1: TPanel
         Left = 0
         Top = 448
@@ -208,6 +207,7 @@ object formCadastroPadrao: TformCadastroPadrao
             Images = ImageList1
             ParentFont = False
             TabOrder = 2
+            OnClick = btnImprimirClick
           end
           object btnAlterar: TButton
             Left = 116
@@ -247,8 +247,6 @@ object formCadastroPadrao: TformCadastroPadrao
             ParentFont = False
             TabOrder = 4
             OnClick = btnExcluirClick
-            ExplicitLeft = 225
-            ExplicitTop = 5
           end
         end
         object pnlGrid: TPanel

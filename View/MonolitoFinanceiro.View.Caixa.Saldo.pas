@@ -44,6 +44,7 @@ type
     Panel12: TPanel;
     Panel13: TPanel;
     pnlTotalSaidas: TPanel;
+    btnGerarRelatorio: TButton;
     procedure FormShow(Sender: TObject);
     procedure Button1Click(Sender: TObject);
   private
@@ -73,6 +74,7 @@ begin
 
   // pesquisar pelo os útlimos 7 dias como padrão
   dateinicio.Date := IncDay(Now, -7);
+  dateFim.Date := Date;
   pesquisar;
 end;
 

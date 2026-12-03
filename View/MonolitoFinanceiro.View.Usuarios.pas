@@ -12,7 +12,8 @@ uses
   Vcl.Grids, Vcl.DBGrids, Vcl.StdCtrls, Vcl.Mask,
   Vcl.ExtCtrls, Vcl.DBCtrls, Vcl.WinXPanels, Vcl.WinXCtrls,
   Vcl.Menus,
-  BCrypt.Types, BCrypt, BCrypt.Intf, BCrypt.Core, BCrypt.Consts;
+  BCrypt.Types, BCrypt, BCrypt.Intf, BCrypt.Core, BCrypt.Consts,
+  MonolitoFinanceiro.View.Relatorios.Usuarios, Vcl.Buttons;
 
 type
   TformUsuarios = class(TformCadastroPadrao)
@@ -31,6 +32,7 @@ type
     procedure btnIncluirClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure menuLimparSenhaClick(Sender: TObject);
+    procedure btnImprimirClick(Sender: TObject);
 
 
   protected
@@ -47,7 +49,7 @@ implementation
 
 uses
   MonolitoFinanceiro.Model.Usuarios,
-  MonolitoFinanceiro.Utilitarios;
+  MonolitoFinanceiro.Utilitarios,  RLReport;
 
 procedure TformUsuarios.btnAlterarClick(Sender: TObject);
 begin
@@ -71,6 +73,19 @@ begin
   inherited;
 
   // A classe pai cancela a operação e retorna à pesquisa.
+end;
+
+procedure TformUsuarios.btnImprimirClick(Sender: TObject);
+var
+  frm: TformRelatorioUsuarios;
+begin
+  inherited;
+  frm := TformRelatorioUsuarios.Create(nil);
+  try
+    frm.relatorioUsuarios.Preview;
+  finally
+    frm.Free;
+  end;
 end;
 
 procedure TformUsuarios.btnIncluirClick(Sender: TObject);
@@ -235,4 +250,3 @@ begin
 end;
 
 end.
-

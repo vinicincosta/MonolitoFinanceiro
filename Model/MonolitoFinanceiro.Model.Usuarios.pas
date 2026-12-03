@@ -76,7 +76,7 @@ begin
     try
       SQLConsulta.Connection := DMconexao.SQLConexao;
       SQLConsulta.sql.Clear;
-      SQLConsulta.sql.add('SELECT * FROM USUARIOS WHERE LOGIN = :LOGIN ');
+      SQLConsulta.sql.add('SELECT * FROM usuarios WHERE LOGIN = :LOGIN ');
       SQLConsulta.ParamByName('login').AsString := login;
       SQLConsulta.Open;
 
@@ -129,10 +129,10 @@ begin
 
     // Updte no banco para limpar a senha temporária
     SQLQuery.sql.add
-      ('UPDATE USUARIOS SET SENHA_TEMPORARIA = :SENHA_TEMPORARIA, SENHA = :SENHA WHERE ID_USUARIO = :ID_USUARIO ');
-    SQLQuery.ParamByName('SENHA_TEMPORARIA').AsString := 'S';
-    SQLQuery.ParamByName('SENHA').AsString := TBCrypt.GenerateHash(TEMP_PASSWORD);
-    SQLQuery.ParamByName('ID_USUARIO').AsInteger := ID_USUARIO;
+      ('UPDATE usuarios SET senha_temporaria = :senha_temporaria, senha = :senha WHERE id_usuario = :id_usuario ');
+    SQLQuery.ParamByName('senha_temporaria').AsString := 'S';
+    SQLQuery.ParamByName('senha').AsString := TBCrypt.GenerateHash(TEMP_PASSWORD);
+    SQLQuery.ParamByName('id_usuario').AsInteger := ID_USUARIO;
     SQLQuery.ExecSQL;
 
   finally
@@ -152,12 +152,12 @@ begin
 
     // Updte no banco para limpar a senha temporária
     SQLQuery.sql.add
-      ('UPDATE USUARIOS SET SENHA_TEMPORARIA = :SENHA_TEMPORARIA, SENHA = :SENHA WHERE ID_USUARIO = :ID_USUARIO ');
-    SQLQuery.ParamByName('SENHA_TEMPORARIA').AsString := 'N';
+      ('UPDATE usuarios SET SENHA_temporaria = :senha_temporaria, senha = :senha WHERE id_usuario = :id_usuario ');
+    SQLQuery.ParamByName('senha_temporaria').AsString := 'N';
 
     // redefinindo a senha de acordo com usuario
-    SQLQuery.ParamByName('SENHA').AsString := TBCrypt.GenerateHash(Usuario.Senha);
-    SQLQuery.ParamByName('ID_USUARIO').AsInteger := Usuario.IdUsuarioLogado;
+    SQLQuery.ParamByName('senha').AsString := TBCrypt.GenerateHash(Usuario.Senha);
+    SQLQuery.ParamByName('id_usuario').AsInteger := Usuario.IdUsuarioLogado;
     SQLQuery.ExecSQL;
 
   finally
@@ -176,14 +176,14 @@ begin
   try
     SQLConsulta.Connection := DMconexao.SQLConexao;
     SQLConsulta.sql.Clear;
-    SQLConsulta.sql.add('SELECT ID_USUARIO FROM USUARIOS WHERE LOGIN = :LOGIN');
+    SQLConsulta.sql.add('SELECT id_usuario FROM usuarios WHERE login = :login');
     SQLConsulta.ParamByName('login').AsString := login;
     SQLConsulta.Open;
 
     if not SQLConsulta.IsEmpty then
 
       // troquei AsString para AsInteger
-      Result := SQLConsulta.FieldByName('ID_USUARIO').AsInteger <> ID_USUARIO;
+      Result := SQLConsulta.FieldByName('id_usuario').AsInteger <> ID_USUARIO;
 
   finally
     SQLConsulta.Close;

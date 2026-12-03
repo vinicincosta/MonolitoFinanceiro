@@ -32,6 +32,7 @@ object formCaixaSaldo: TformCaixaSaldo
       Align = alTop
       BevelOuter = bvNone
       TabOrder = 0
+      ExplicitWidth = 1127
       object lblDataInicial: TLabel
         Left = 17
         Top = 19
@@ -76,7 +77,7 @@ object formCaixaSaldo: TformCaixaSaldo
         ParentFont = False
         TabOrder = 0
         OnClick = Button1Click
-        ExplicitHeight = 114
+        ExplicitLeft = 1012
       end
       object dateInicio: TDateTimePicker
         Left = 16
@@ -96,6 +97,20 @@ object formCaixaSaldo: TformCaixaSaldo
         Time = 0.884199467589496600
         TabOrder = 2
       end
+      object btnGerarRelatorio: TButton
+        Left = 824
+        Top = 30
+        Width = 129
+        Height = 49
+        Caption = 'Gerar Relat'#243'rio'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 3
+      end
     end
     object pnlContent: TPanel
       Left = 1
@@ -109,9 +124,8 @@ object formCaixaSaldo: TformCaixaSaldo
       Padding.Right = 1
       Padding.Bottom = 1
       TabOrder = 1
-      ExplicitTop = 113
       ExplicitWidth = 1127
-      ExplicitHeight = 378
+      ExplicitHeight = 380
       object StackPanel1: TStackPanel
         Left = 1
         Top = 10
@@ -162,7 +176,7 @@ object formCaixaSaldo: TformCaixaSaldo
         Spacing = 10
         TabOrder = 0
         ExplicitWidth = 1125
-        ExplicitHeight = 367
+        ExplicitHeight = 369
         object Panel9: TPanel
           Left = 16
           Top = 11
@@ -283,8 +297,7 @@ object formCaixaSaldo: TformCaixaSaldo
             Color = clWhite
             ParentBackground = False
             TabOrder = 0
-            ExplicitLeft = 153
-            ExplicitTop = 4
+            ExplicitWidth = 908
           end
         end
         object Panel5: TPanel
@@ -342,8 +355,7 @@ object formCaixaSaldo: TformCaixaSaldo
             Color = clWhite
             ParentBackground = False
             TabOrder = 0
-            ExplicitLeft = 159
-            ExplicitWidth = 910
+            ExplicitWidth = 929
           end
         end
         object Panel3: TPanel
@@ -371,8 +383,7 @@ object formCaixaSaldo: TformCaixaSaldo
             ParentColor = False
             ParentFont = False
             Layout = tlCenter
-            ExplicitLeft = -6
-            ExplicitTop = -4
+            ExplicitHeight = 30
           end
           object lblSaldoParcial: TLabel
             Left = 1069

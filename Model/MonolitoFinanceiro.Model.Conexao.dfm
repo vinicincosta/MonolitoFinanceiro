@@ -7,8 +7,9 @@ object DMconexao: TDMconexao
     Params.Strings = (
       'Database=mydb'
       'User_Name=root'
+      'Port=3307'
+      'Password=123456'
       'DriverID=MySQL')
-    Connected = True
     LoginPrompt = False
     Left = 184
     Top = 96
